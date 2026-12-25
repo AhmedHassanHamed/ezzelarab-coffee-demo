@@ -2,8 +2,8 @@
 const WA_NUMBER = "201128289781";
 const OWNER_WA = "201147729020";
 
-const ICON_BEAN = '<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-25 32 32)"><ellipse cx="32" cy="32" rx="18" ry="26" fill="#f7f1e3"/><path d="M32 7c-8.5 9-8.5 41 0 50" stroke="#12545d" stroke-width="3.2" fill="none" stroke-linecap="round"/></g></svg>';
-const ICON_CUP = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h11v6a5.5 5.5 0 0 1-11 0z" fill="#f7f1e3"/><path d="M16 9.5h2.2a2.8 2.8 0 0 1 0 5.6H16" stroke="#f7f1e3" stroke-width="1.8" stroke-linecap="round"/><path d="M8 5c0-1.4 1.4-1.8 1.4-3M12 4.6c0-1.4 1.4-1.8 1.4-3" stroke="#e6b23c" stroke-width="1.5" stroke-linecap="round"/></svg>';
+const ICON_BEAN = '<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-25 32 32)"><ellipse cx="32" cy="32" rx="18" ry="26" fill="#f7f1e3"/><path d="M32 7c-8.5 9-8.5 41 0 50" stroke="#24616f" stroke-width="3.2" fill="none" stroke-linecap="round"/></g></svg>';
+const ICON_CUP = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h11v6a5.5 5.5 0 0 1-11 0z" fill="#f7f1e3"/><path d="M16 9.5h2.2a2.8 2.8 0 0 1 0 5.6H16" stroke="#f7f1e3" stroke-width="1.8" stroke-linecap="round"/><path d="M8 5c0-1.4 1.4-1.8 1.4-3M12 4.6c0-1.4 1.4-1.8 1.4-3" stroke="#f5efde" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
 const PRODUCTS = [
   { id:"turki-mohwag-250", name:"قهوة تركي محوج ٢٥٠ جم", cat:"بن معبأ", desc:"محوّجة بالهيل والمستكة، تحميص المحل.", weight:"٢٥٠ جم", price:175, badge:"الأكثر مبيعًا", warm:true },
