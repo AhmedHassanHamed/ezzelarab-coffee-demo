@@ -6,14 +6,14 @@ const ICON_BEAN = '<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rot
 const ICON_CUP = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h11v6a5.5 5.5 0 0 1-11 0z" fill="#f7f1e3"/><path d="M16 9.5h2.2a2.8 2.8 0 0 1 0 5.6H16" stroke="#f7f1e3" stroke-width="1.8" stroke-linecap="round"/><path d="M8 5c0-1.4 1.4-1.8 1.4-3M12 4.6c0-1.4 1.4-1.8 1.4-3" stroke="#f5efde" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
 const PRODUCTS = [
-  { id:"turki-mohwag-250", name:"قهوة تركي محوج ٢٥٠ جم", cat:"بن معبأ", desc:"محوّجة بالهيل والمستكة، تحميص المحل.", weight:"٢٥٠ جم", price:175, badge:"الأكثر مبيعًا", warm:true },
-  { id:"turki-sada-250", name:"قهوة تركي ساده ٢٥٠ جم", cat:"بن معبأ", desc:"طحن ناعم للكنكة، من غير إضافات.", weight:"٢٥٠ جم", price:165, warm:true },
-  { id:"espresso-250", name:"بن إسبريسو ٢٥٠ جم", cat:"بن معبأ", desc:"بلند المحل — تحميص غامق وكريمة حلوة.", weight:"٢٥٠ جم", price:190 },
-  { id:"turki-1kg", name:"قهوة تركي ١ كجم", cat:"بن معبأ", desc:"٤ عبوات × ٢٥٠ جم — أوفر للبيت والمناسبات.", weight:"١ كجم", price:650, badge:"أوفر", badgeStyle:"teal", warm:true },
-  { id:"esp-double", name:"إسبريسو دوبل", cat:"مشروبات", desc:"شوتين من بلند المحل، في الكافيه.", weight:"كوب", price:45 },
-  { id:"cappuccino", name:"كابتشينو", cat:"مشروبات", desc:"إسبريسو مع رغوة لبن سخنة.", weight:"كوب", price:65 },
-  { id:"turkish-cup", name:"قهوة تركي (فنجان)", cat:"مشروبات", desc:"سادة أو محوجة، على الرمل.", weight:"فنجان", price:40 },
-  { id:"ice-latte", name:"آيس لاتيه", cat:"مشروبات", desc:"إسبريسو بارد مع لبن مثلج.", weight:"كوب", price:75 }
+  { id:"turki-mohwag-250", img:"p-mohwag.webp", name:"قهوة تركي محوج ٢٥٠ جم", cat:"بن معبأ", desc:"محوّجة بالهيل والمستكة، تحميص المحل.", weight:"٢٥٠ جم", price:175, badge:"الأكثر مبيعًا", warm:true },
+  { id:"turki-sada-250", img:"p-sada.webp", name:"قهوة تركي ساده ٢٥٠ جم", cat:"بن معبأ", desc:"طحن ناعم للكنكة، من غير إضافات.", weight:"٢٥٠ جم", price:165, warm:true },
+  { id:"espresso-250", img:"p-espresso.webp", name:"بن إسبريسو ٢٥٠ جم", cat:"بن معبأ", desc:"بلند المحل — تحميص غامق وكريمة حلوة.", weight:"٢٥٠ جم", price:190 },
+  { id:"turki-1kg", img:"p-1kg.webp", name:"قهوة تركي ١ كجم", cat:"بن معبأ", desc:"٤ عبوات × ٢٥٠ جم — أوفر للبيت والمناسبات.", weight:"١ كجم", price:650, badge:"أوفر", badgeStyle:"teal", warm:true },
+  { id:"esp-double", img:"p-double.webp", name:"إسبريسو دوبل", cat:"مشروبات", desc:"شوتين من بلند المحل، في الكافيه.", weight:"كوب", price:45 },
+  { id:"cappuccino", img:"p-cappuccino.webp", name:"كابتشينو", cat:"مشروبات", desc:"إسبريسو مع رغوة لبن سخنة.", weight:"كوب", price:65 },
+  { id:"turkish-cup", img:"p-turkish.webp", name:"قهوة تركي (فنجان)", cat:"مشروبات", desc:"سادة أو محوجة، على الرمل.", weight:"فنجان", price:40 },
+  { id:"ice-latte", img:"p-iced.webp", name:"آيس لاتيه", cat:"مشروبات", desc:"إسبريسو بارد مع لبن مثلج.", weight:"كوب", price:75 }
 ];
 
 const OFFERS = [
@@ -53,7 +53,7 @@ function renderProducts() {
     <article class="card">
       <div class="card-media">
         ${p.badge ? `<span class="badge${p.badgeStyle ? " " + p.badgeStyle : ""}">${p.badge}</span>` : ""}
-        <div class="tile${p.warm ? " warm" : ""}">${iconFor(p)}</div>
+        ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" width="760" height="570">` : `<div class="tile${p.warm ? " warm" : ""}">${iconFor(p)}</div>`}
       </div>
       <div class="card-body">
         <span class="card-cat">${p.cat}</span>
@@ -117,7 +117,7 @@ function renderCart(){
     const p = byId(l.id);
     if (!p) return "";
     return `<div class="ci">
-      <div class="ci-img">${iconFor(p)}</div>
+      ${p.img ? `<img class="ci-thumb" src="${p.img}" alt="" width="54" height="54">` : `<div class="ci-img">${iconFor(p)}</div>`}
       <div class="ci-info"><b>${p.name}</b><span>${money(p.price)} · ${p.weight}</span></div>
       <div class="qty">
         <button data-qty="${l.id}" data-delta="1" aria-label="زيادة">+</button>
